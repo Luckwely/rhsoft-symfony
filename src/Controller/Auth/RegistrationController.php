@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 
 class RegistrationController extends AbstractController
 {
-    public function __construct(private EmailVerifier $emailVerifier, private string $stripeSecret)
+    public function __construct(private EmailVerifier $emailVerifier)
     {
     }
 
@@ -49,7 +49,7 @@ class RegistrationController extends AbstractController
             $entreprise->setTel($form->get('tel_entreprise')->getData());
             $entreprise->setEmail($user->getEmail());
 
-  
+
             if ($plan === 'essai') {
                 $entreprise->setStatus('trial');
                 $entreprise->setPlan('essai');
@@ -90,7 +90,7 @@ class RegistrationController extends AbstractController
 
             $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
                 (new TemplatedEmail())
-                    ->from(new Address('noreply@rhsoft.test', 'Rhsoft'))
+                    ->from(new Address('noreply@hopesdomaine.top', 'Rhsoft'))
                     ->to((string) $user->getEmail())
                     ->subject('Veuillez confirmer votre email')
                     ->htmlTemplate('auth/registration/confirmation_email.html.twig')
