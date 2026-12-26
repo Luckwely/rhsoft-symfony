@@ -1,5 +1,6 @@
 @layer theme, base, bootstrap, components, utilities;
 @import "tailwindcss";
+@import "./bootstrap.min.css" layer(bootstrap);
 /* Tailwind's "collapse" utility would hide Bootstrap collapses */
 @source not inline("collapse");
 /* Tailwind's "container" utility was overriding Bootstrap's container widths */

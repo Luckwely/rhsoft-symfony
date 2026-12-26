@@ -1,7 +1,10 @@
 {% extends "layouts/base.html.twig" %}
 
 {% block title %}Home{% endblock %}
-
+{% block stylesheets %}
+    <link rel="preload" as="image" href="{{ asset('uploads/home/header-bg.webp') }}">
+    <link rel="preload" as="image" href="{{ asset('uploads/home/video_header_poster.webp') }}">
+{% endblock %}
 {% block body %}
     <style>
         .shape {
