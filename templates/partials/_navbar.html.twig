@@ -1,47 +1,21 @@
-<!-- NAVBAR -->
-<nav class="navbar bg-primary navbar-expand-lg navbar-light shadow" style=" box-shadow: rgba(243, 243, 243, 0.08) 0px 5px 15px;">
-    <div class="container">
-
-        <!-- LOGO -->
-        <a class="" href="{{ path("app_home") }}">
-            <img src="../uploads/home/logo.png" alt="Logo RH Soft Pro" width="auto" height="50" style="object-fit: cover;">
+{% set route = app.request.attributes.get('_route') %}
+<nav id="navbar" class="group/nav fixed inset-x-0 top-0 z-50 text-[#fff] transition-colors duration-300 {{ route == 'app_home' ? 'bg-[transparent]' : 'bg-[#000]' }} data-open:bg-black data-scrolled:bg-black">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+        <a href="{{ path('app_home') }}" class="shrink-0">
+            <img src="{{ asset('uploads/home/logo.png') }}" alt="Logo RH Soft Pro" class="h-10 w-auto sm:h-12">
         </a>
-
-        <!-- TOGGLER MOBILE -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+        <button id="menu-btn" type="button" class="grid size-11 place-items-center rounded-lg text-3xl ring-1 ring-white/30 lg:hidden" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
         </button>
-
-        <!-- MENU -->
-        <div class="collapse navbar-collapse" id="navbarMain">
-
-            <!-- LIENS CENTRE -->
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-white">
-                <li class="nav-item">
-                    <a class="nav-link text-white {% if app.request.attributes.get('_route') == 'app_home' %}active fw-semibold{% endif %}" href="{{ path("app_home") }}">
-                        Accueil
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white {% if app.request.attributes.get('_route') == 'app_fonctionnalite' %}active fw-semibold{% endif %}" href="{{ path("app_fonctionnalite") }}">
-                        Fonctionnalités
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white {% if app.request.attributes.get('_route') == 'app_pricing' %}active fw-semibold{% endif %}" href="{{ path("app_pricing") }}">
-                        Tarifs
-                    </a>
-                </li>
+        <div id="menu" class="hidden max-h-[75dvh] w-full overflow-y-auto lg:flex lg:w-auto lg:flex-1 lg:items-center">
+            <ul class="mx-auto my-[0.75rem] flex list-none flex-col ps-[0px] lg:my-[0px] lg:flex-row lg:gap-8">
+                {% for name, label in {app_home: 'Accueil', app_fonctionnalite: 'Fonctionnalités', app_pricing: 'Tarifs'} %}
+                    <li><a href="{{ path(name) }}" {% if route == name %}aria-current="page"{% endif %} class="block border-b-2 border-transparent py-2.5 text-inherit no-underline hover:border-white/60 aria-[current=page]:border-white aria-[current=page]:font-semibold">{{ label }}</a></li>
+                {% endfor %}
             </ul>
-
-            <!-- BOUTONS DROITE -->
-            <div class="d-flex flex-column flex-lg-row gap-2">
-                <a href="{{ path('app_login') }}" class="btn bg-white text-primary">
-                    <i class="bi bi-person-circle me-1"></i>Connexion
-                </a>
-                <a href="{{ path('app_register') }}" class="btn btn-outline-light">
-                    <i class="bi bi-gift-fill me-1"></i>Essai Gratuit
-                </a>
+            <div class="flex flex-col gap-[0.75rem] p-[2px] sm:flex-row">
+                <a href="{{ path('app_login') }}" class="rounded-full px-6 py-2.5 text-center text-[#fff] no-underline ring-1 ring-white/70 transition hover:bg-[#fff] hover:text-[#000]"><i class="bi bi-person-circle" aria-hidden="true"></i> Connexion</a>
+                <a href="{{ path('app_register') }}" class="rounded-full bg-blue-500 px-6 py-2.5 text-center font-semibold text-[#fff] no-underline shadow-lg transition hover:bg-blue-600"><i class="bi bi-gift-fill" aria-hidden="true"></i> Essai Gratuit</a>
             </div>
         </div>
     </div>

@@ -11,21 +11,18 @@
                 }
                 .c,
                 .d {
-                    fill: var(--light-color);
+                    fill: #0a0e1a;
                 }
                 .d {
                     opacity: 0.5;
                     isolation: isolate;
                 }
                 @keyframes waveMotion {
-                    0% {
+                    0%, 100% {
                         transform: scaleX(1) translateX(0);
                     }
                     50% {
                         transform: scaleX(1.5) translateX(-30%);
-                    }
-                    0% {
-                        transform: scaleX(1) translateX(0);
                     }
                 }
 
@@ -66,153 +63,38 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-dark text-light pt-5 pb-3" style="background: linear-gradient(180deg, #0a0e1a 0%, #0d1117 100%);">
-    <div class="container">
-        <div class="row g-5">
-            <!-- Column 1: Brand -->
-            <div class="col-lg-4 col-md-12">
-                <div class="mb-3">
-                    <div class="mb-3">
-                        <a href="{{ path('app_home') }}">
-                            <img src="{{ asset('uploads/home/logo.png') }}" alt="Logo RH Soft Pro" height="80">
-                        </a>
-                    </div>
-                </div>
-                <p class="text-secondary mb-4" style="max-width: 300px;">
-                    La solution moderne de gestion des ressources humaines pour les entreprises en croissance.
-                </p>
-                <div class="d-flex gap-3">
-                    <a href="#" class="btn btn-outline-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-linkedin"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-twitter"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-youtube"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                        <i class="bi bi-facebook"></i>
-                    </a>
+{% set title = 'mb-[1rem] border-b-2 border-blue-500 pb-[0.5rem] text-lg font-bold text-white w-fit' %}
+{% set link = 'block py-1.5 text-slate-400 no-underline transition hover:text-[#fff]' %}
+<footer class="bg-linear-to-b from-[#0a0e1a] to-[#0d1117] pt-12 pb-6 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 min-[400px]:grid-cols-2 lg:grid-cols-12">
+            <div class="min-[400px]:col-span-2 lg:col-span-4">
+                <a href="{{ path('app_home') }}"><img src="{{ asset('uploads/home/logo.png') }}" alt="Logo RH Soft Pro" class="h-16 w-auto sm:h-20"></a>
+                <p class="my-[1rem] max-w-xs text-slate-400">La solution moderne de gestion des ressources humaines pour les entreprises en croissance.</p>
+                <div class="flex flex-wrap gap-[0.75rem]">
+                    {% for icon, name in {linkedin: 'LinkedIn', twitter: 'Twitter', youtube: 'YouTube', facebook: 'Facebook'} %}
+                        <a href="#" aria-label="{{ name }}" class="grid size-10 place-items-center rounded-full text-[#fff] ring-1 ring-white/40 transition hover:-translate-y-1 hover:bg-blue-600 hover:text-white"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></a>
+                    {% endfor %}
                 </div>
             </div>
-
-            <!-- Column 2: Liens Rapides -->
-            <div class="col-lg-2 col-md-4 col-6">
-                <h5 class="fw-bold text-white mb-3 position-relative" style="padding-bottom: 10px;">
-                    Liens Rapides
-                    <span class="position-absolute bottom-0 start-0 w-25" style="height: 2px; background: var(--bs-primary);"></span>
-                </h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Accueil</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#features" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Fonctionnalités</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#pricing" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Tarifs</a>
-                    </li>
-                </ul>
+            <div class="lg:col-span-2">
+                <h2 class="{{ title }}">Liens Rapides</h2>
+                <a href="{{ path('app_home') }}" class="{{ link }}">Accueil</a>
+                <a href="{{ path('app_fonctionnalite') }}" class="{{ link }}">Fonctionnalités</a>
+                <a href="{{ path('app_pricing') }}" class="{{ link }}">Tarifs</a>
             </div>
-
-            <!-- Column 3: Légal -->
-            <div class="col-lg-2 col-md-4 col-6">
-                <h5 class="fw-bold text-white mb-3 position-relative" style="padding-bottom: 10px;">
-                    Légal
-                    <span class="position-absolute bottom-0 start-0 w-25" style="height: 2px; background: var(--bs-primary);"></span>
-                </h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Mentions légales</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Confidentialité</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Conditions générales</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">Cookies</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-secondary text-decoration-none transition-hover" style="transition: all 0.3s ease;">RGPD</a>
-                    </li>
-                </ul>
+            <div class="lg:col-span-2">
+                <h2 class="{{ title }}">Légal</h2>
+                {% for label in ['Mentions légales', 'Confidentialité', 'Conditions générales', 'Cookies', 'RGPD'] %}
+                    <a href="#" class="{{ link }}">{{ label }}</a>
+                {% endfor %}
             </div>
-
-            <!-- Column 4: Contact -->
-            <div class="col-lg-4 col-md-4">
-                <h5 class="fw-bold text-white mb-3 position-relative" style="padding-bottom: 10px;">
-                    Contact
-                    <span class="position-absolute bottom-0 start-0 w-25" style="height: 2px; background: var(--bs-primary);"></span>
-                </h5>
-                <ul class="list-unstyled mt-3 mb-0">
-                    <li class="mb-3">
-                        <a href="mailto:Lucharisoaa@gmail.com" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
-                            <i class="bi bi-envelope-fill fs-5" aria-hidden="true"></i>
-                            <span class="text-break">Lucharisoaa@gmail.com</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="tel:+261341597015" class="d-inline-flex align-items-center gap-3 text-white text-decoration-none">
-                            <i class="bi bi-telephone-fill fs-5" aria-hidden="true"></i>
-                            <span class="text-nowrap">+261 34 15 970 15</span>
-                        </a>
-                    </li>
-                </ul>
+            <div class="min-w-0 min-[400px]:col-span-2 lg:col-span-4">
+                <h2 class="{{ title }}">Contact</h2>
+                <a href="mailto:Lucharisoaa@gmail.com" class="flex items-center gap-[0.75rem] py-2.5 text-white no-underline"><i class="bi bi-envelope-fill" aria-hidden="true"></i><span class="min-w-0 break-all">Lucharisoaa@gmail.com</span></a>
+                <a href="tel:+261341597015" class="flex items-center gap-[0.75rem] py-2.5 text-white no-underline"><i class="bi bi-telephone-fill" aria-hidden="true"></i>+261 34 15 970 15</a>
             </div>
         </div>
-
-        <!-- Divider -->
-        <hr class="border-secondary mt-4 opacity-25">
-
-        <!-- Bottom Bar -->
-        <div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
-            <p class="text-secondary mb-0 small">
-                &copy; {{ "now"|date("Y") }} RH Soft Pro. Tous droits réservés.
-            </p>
-            <div class="d-flex gap-3 mt-2 mt-md-0">
-                <a href="#" class="text-secondary text-decoration-none small">Mentions légales</a>
-                <a href="#" class="text-secondary text-decoration-none small">Confidentialité</a>
-                <a href="#" class="text-secondary text-decoration-none small">CGU</a>
-            </div>
-        </div>
+        <p class="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-400">&copy; {{ "now"|date("Y") }} RHSoft. Tous droits réservés.</p>
     </div>
 </footer>
-
-<style>
-    /* Footer link hover effect */
-    .transition-hover:hover {
-        color: var(--bs-primary) !important;
-        padding-left: 5px;
-        transition: all 0.3s ease;
-    }
-
-    /* Social buttons hover */
-    .btn-outline-primary:hover {
-        background-color: var(--bs-primary) !important;
-        border-color: var(--bs-primary) !important;
-        color: white !important;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3);
-    }
-
-    /* Newsletter input focus */
-    .bg-secondary.bg-opacity-25:focus {
-        background-color: rgba(13, 110, 253, 0.15) !important;
-        border-color: var(--bs-primary) !important;
-        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .btn-outline-primary {
-            width: 36px;
-            height: 36px;
-        }
-        .btn-outline-primary i {
-            font-size: 14px;
-        }
-    }
-</style>

@@ -1,3 +1,48 @@
-body {
-    background-color: skyblue;
+@layer theme, base, bootstrap, components, utilities;
+@import "tailwindcss";
+/* Tailwind's "collapse" utility would hide Bootstrap collapses */
+@source not inline("collapse");
+/* Tailwind's "container" utility was overriding Bootstrap's container widths */
+@source not inline("container");
+
+/* Main color: black */
+:root {
+    --bs-primary: #000;
+    --bs-primary-rgb: 0, 0, 0;
+    --bs-link-color: #000;
+    --bs-link-color-rgb: 0, 0, 0;
+    --bs-link-hover-color-rgb: 51, 51, 51;
+}
+.btn-primary {
+    --bs-btn-bg: #000;
+    --bs-btn-border-color: #000;
+    --bs-btn-hover-bg: #262626;
+    --bs-btn-hover-border-color: #262626;
+    --bs-btn-active-bg: #404040;
+}
+.btn-outline-primary {
+    --bs-btn-color: #000;
+    --bs-btn-border-color: #000;
+    --bs-btn-hover-bg: #000;
+    --bs-btn-hover-border-color: #000;
+    --bs-btn-active-bg: #000;
+}
+
+/* Tricolor wave */
+.wave-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    animation: wave-move linear infinite;
+}
+@keyframes wave-move {
+    to {
+        transform: translateX(-50%);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wave-layer {
+        animation: none;
+    }
 }

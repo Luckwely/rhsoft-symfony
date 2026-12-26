@@ -31,8 +31,8 @@
 
         .header {
             background:
-                linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0)),
-                url("../uploads/home/header-bg.webp");
+                linear-gradient(to right, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.45)),
+                url("{{ asset('uploads/home/header-bg.webp') }}");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -185,7 +185,7 @@
     <section class="header min-vh-100 d-flex align-items-center pt-5 position-relative overflow-hidden">
 
         <div class="container py-5 position-relative" style="z-index: 1;">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center g-4 g-lg-5">
                 <!-- Left Column - Text Content -->
                 <div class="col-lg-6 text-center text-lg-start">
 
@@ -195,15 +195,11 @@
                     <p class="lead text-white-50 mb-4" style="animation: slideLeft 1s ease-out 0.3s both;">
                         Automatisez la gestion de vos ressources humaines, centralisez toutes vos données et optimisez la productivité de vos équipes en quelques clics.
                     </p>
-                    <div class="d-flex flex-wrap gap-3  justify-content-center justify-content-lg-start" style="animation: slideLeft 1s ease-out 0.6s both;">
-                        <a href="{{ path('app_pricing') }}" class="btn btn-light btn-lg px-4 fw-semibold position-relative overflow-hidden">
-                            <span
-                                class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-opacity-10"
-                                style="transform: translateX(-100%); transition: transform 0.5s ease;"
-                            ></span>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start" style="animation: slideLeft 1s ease-out 0.6s both;">
+                        <a href="{{ path('app_pricing') }}" class="btn btn-lg rounded-pill px-4 fw-semibold border-0 text-white bg-blue-500 shadow-lg transition hover:-translate-y-1 hover:bg-blue-600 position-relative overflow-hidden">
                             <i class="bi bi-tag-fill me-2"></i>Voir les Tarifs
                         </a>
-                        <a href="{{ path('app_login') }}" class="btn bg-primary text-white btn-lg px-4">
+                        <a href="{{ path('app_login') }}" class="bg-transparent text-white border-2 border-white rounded-pill px-4 flex items-center justify-center no-underline">
                             <i class="bi bi-box-arrow-in-right me-2"></i>Se Connecter
                         </a>
                     </div>
@@ -251,7 +247,7 @@
                 <p class="text-muted lead">Centralisez toutes vos données RH dans une seule plateforme intelligente</p>
             </div>
             <div class="row g-4">
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-lg text-center">
                         <div class="p-4">
                             <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
@@ -260,10 +256,10 @@
                             <h5 class="fw-bold">Fin des tableaux Excel</h5>
                             <p class="text-muted">Centralisez automatiquement toutes les données de vos employés dans un système sécurisé</p>
                         </div>
-                        <svg width="100%" height="100%" id="svg" viewBox="0 0 1440 690" xmlns="http://www.w3.org/2000/svg" class="transition duration-300 ease-in-out delay-150"><path d="M 0,700 L 0,131 C 75.12918660287082,145.63157894736844 150.25837320574163,160.26315789473685 257,159 C 363.74162679425837,157.73684210526315 502.0956937799043,140.57894736842104 612,149 C 721.9043062200957,157.42105263157896 803.3588516746412,191.42105263157896 892,176 C 980.6411483253588,160.57894736842104 1076.468899521531,95.73684210526315 1169,80 C 1261.531100478469,64.26315789473685 1350.7655502392345,97.63157894736842 1440,131 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.4" class="transition-all duration-300 ease-in-out delay-150 path-0"></path><path d="M 0,700 L 0,306 C 95.73205741626796,301.85645933014354 191.46411483253593,297.7129186602871 281,290 C 370.5358851674641,282.2870813397129 453.87559808612434,271.00478468899524 555,273 C 656.1244019138757,274.99521531100476 775.0334928229665,290.26794258373207 883,314 C 990.9665071770335,337.73205741626793 1087.9904306220096,369.9234449760766 1179,370 C 1270.0095693779904,370.0765550239234 1355.0047846889952,338.0382775119617 1440,306 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.53" class="transition-all duration-300 ease-in-out delay-150 path-1"></path><path d="M 0,700 L 0,481 C 90.44976076555025,481.2105263157895 180.8995215311005,481.4210526315789 264,479 C 347.1004784688995,476.5789473684211 422.8516746411483,471.52631578947364 526,487 C 629.1483253588517,502.47368421052636 759.6937799043062,538.4736842105264 863,540 C 966.3062200956938,541.5263157894736 1042.3732057416269,508.57894736842104 1134,493 C 1225.6267942583731,477.42105263157896 1332.8133971291866,479.2105263157895 1440,481 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="1" class="transition-all duration-300 ease-in-out delay-150 path-2"></path></svg>
+                        {% include 'partials/_wave.html.twig' %}
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-lg text-center">
                         <div class="p-4">
                             <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
@@ -272,10 +268,10 @@
                             <h5 class="fw-bold">Économies de temps</h5>
                             <p class="text-muted">Automatisez les tâches récurrentes : gestion des congés, planning, pointage et reporting</p>
                         </div>
-                        <svg width="100%" height="100%" id="svg" viewBox="0 0 1440 690" xmlns="http://www.w3.org/2000/svg" class="transition duration-300 ease-in-out delay-150"><path d="M 0,700 L 0,131 C 75.12918660287082,145.63157894736844 150.25837320574163,160.26315789473685 257,159 C 363.74162679425837,157.73684210526315 502.0956937799043,140.57894736842104 612,149 C 721.9043062200957,157.42105263157896 803.3588516746412,191.42105263157896 892,176 C 980.6411483253588,160.57894736842104 1076.468899521531,95.73684210526315 1169,80 C 1261.531100478469,64.26315789473685 1350.7655502392345,97.63157894736842 1440,131 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.4" class="transition-all duration-300 ease-in-out delay-150 path-0"></path><path d="M 0,700 L 0,306 C 95.73205741626796,301.85645933014354 191.46411483253593,297.7129186602871 281,290 C 370.5358851674641,282.2870813397129 453.87559808612434,271.00478468899524 555,273 C 656.1244019138757,274.99521531100476 775.0334928229665,290.26794258373207 883,314 C 990.9665071770335,337.73205741626793 1087.9904306220096,369.9234449760766 1179,370 C 1270.0095693779904,370.0765550239234 1355.0047846889952,338.0382775119617 1440,306 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.53" class="transition-all duration-300 ease-in-out delay-150 path-1"></path><path d="M 0,700 L 0,481 C 90.44976076555025,481.2105263157895 180.8995215311005,481.4210526315789 264,479 C 347.1004784688995,476.5789473684211 422.8516746411483,471.52631578947364 526,487 C 629.1483253588517,502.47368421052636 759.6937799043062,538.4736842105264 863,540 C 966.3062200956938,541.5263157894736 1042.3732057416269,508.57894736842104 1134,493 C 1225.6267942583731,477.42105263157896 1332.8133971291866,479.2105263157895 1440,481 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="1" class="transition-all duration-300 ease-in-out delay-150 path-2"></path></svg>
+                        {% include 'partials/_wave.html.twig' %}
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-lg rounded-4 text-center">
                         <div class="p-4">
                             <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
@@ -284,12 +280,12 @@
                             <h5 class="fw-bold">Sécurité des données</h5>
                             <p class="text-muted">Protégez les données sensibles de vos employés avec un système sécurisé et conforme au RGPD</p>
                         </div>
-                        <svg width="100%" height="100%" id="svg" viewBox="0 0 1440 690" xmlns="http://www.w3.org/2000/svg" class="transition duration-300 ease-in-out delay-150"><path d="M 0,700 L 0,131 C 75.12918660287082,145.63157894736844 150.25837320574163,160.26315789473685 257,159 C 363.74162679425837,157.73684210526315 502.0956937799043,140.57894736842104 612,149 C 721.9043062200957,157.42105263157896 803.3588516746412,191.42105263157896 892,176 C 980.6411483253588,160.57894736842104 1076.468899521531,95.73684210526315 1169,80 C 1261.531100478469,64.26315789473685 1350.7655502392345,97.63157894736842 1440,131 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.4" class="transition-all duration-300 ease-in-out delay-150 path-0"></path><path d="M 0,700 L 0,306 C 95.73205741626796,301.85645933014354 191.46411483253593,297.7129186602871 281,290 C 370.5358851674641,282.2870813397129 453.87559808612434,271.00478468899524 555,273 C 656.1244019138757,274.99521531100476 775.0334928229665,290.26794258373207 883,314 C 990.9665071770335,337.73205741626793 1087.9904306220096,369.9234449760766 1179,370 C 1270.0095693779904,370.0765550239234 1355.0047846889952,338.0382775119617 1440,306 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="0.53" class="transition-all duration-300 ease-in-out delay-150 path-1"></path><path d="M 0,700 L 0,481 C 90.44976076555025,481.2105263157895 180.8995215311005,481.4210526315789 264,479 C 347.1004784688995,476.5789473684211 422.8516746411483,471.52631578947364 526,487 C 629.1483253588517,502.47368421052636 759.6937799043062,538.4736842105264 863,540 C 966.3062200956938,541.5263157894736 1042.3732057416269,508.57894736842104 1134,493 C 1225.6267942583731,477.42105263157896 1332.8133971291866,479.2105263157895 1440,481 L 1440,700 L 0,700 Z" stroke="none" stroke-width="0" fill="#0693e3" fill-opacity="1" class="transition-all duration-300 ease-in-out delay-150 path-2"></path></svg>
+                        {% include 'partials/_wave.html.twig' %}
                     </div>
                 </div>
             </div>
             <div class="text-center mt-4">
-                <a href="{{ path('app_fonctionnalite') }}" class="btn btn-outline-primary btn-lg px-5">
+                <a href="{{ path('app_fonctionnalite') }}" class="btn btn-lg px-5 border-0 bg-blue-500 text-white transition hover:bg-blue-600">
                     <i class="bi bi-arrow-right me-2"></i>Découvrir toutes nos solutions
                 </a>
             </div>
@@ -333,7 +329,7 @@
                 </div>
             </div>
             <div class="text-center mt-4">
-                <a href="{{ path('app_fonctionnalite') }}" class="btn btn-primary btn-lg px-5">
+                <a href="{{ path('app_fonctionnalite') }}" class="btn btn-lg px-5 border-0 bg-blue-500 text-white transition hover:bg-blue-600">
                     <i class="bi bi-arrow-right me-2"></i>Voir toutes les fonctionnalités
                 </a>
             </div>
@@ -397,7 +393,7 @@
 
             <!-- Pricing Information Cards -->
             <div class="row g-4 justify-content-center">
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-lg rounded-4 text-center p-3">
                         <div class="card-body p-4">
                             <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
@@ -417,7 +413,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 border-primary border-3 shadow-lg rounded-4 position-relative text-center p-3">
                         <div class="card-body p-4 mt-3">
                             <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
@@ -437,7 +433,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-lg rounded-4 text-center p-3">
                         <div class="card-body p-4">
                             <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
@@ -460,7 +456,7 @@
 
             <!-- Single CTA Button -->
             <div class="text-center mt-5">
-                <a href="{{ path('app_pricing') }}" class="btn btn-primary btn-lg px-5 py-3 fw-semibold shadow-lg">
+                <a href="{{ path('app_pricing') }}" class="btn btn-lg px-5 py-3 fw-semibold border-0 bg-blue-500 text-white shadow-lg transition hover:bg-blue-600">
                     <i class="bi bi-arrow-right me-2"></i>Découvrir nos tarifs
                 </a>
             </div>

@@ -1,0 +1,7 @@
+<div class="relative mt-auto h-24 shrink-0 overflow-hidden rounded-b-[inherit]" aria-hidden="true">
+    {% for w in [['#312f36', 'h-20', '9s'], ['#181718', 'h-14', '7s'], ['#000000', 'h-9', '5s']] %}
+        <svg class="wave-layer {{ w[1] }}" style="animation-duration: {{ w[2] }}" viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path fill="{{ w[0] }}" d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0Z"/>
+        </svg>
+    {% endfor %}
+</div>
